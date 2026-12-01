@@ -1,0 +1,358 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opsi 1 - Landscape Coverflow UGM | Referensi UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ugm-navy: #073c64;
+        --ugm-deep: #031324;
+        --ugm-gold: #f5b800;
+        --ugm-cyan: #0ea5e9;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: var(--ugm-deep);
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 75% 65% at 78% 18%, rgba(14, 165, 233, 0.24), transparent 70%),
+          radial-gradient(ellipse 70% 60% at 15% 85%, rgba(245, 184, 0, 0.14), transparent 70%),
+          linear-gradient(155deg, #072642 0%, #031324 55%, #010811 100%);
+      }
+      .bg-layer::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('../../public/assets/ugm/vb-2023-1.jpg') center/cover no-repeat;
+        opacity: 0.1;
+        mix-blend-mode: soft-light;
+        filter: blur(2px);
+      }
+      .wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 20px 28px 36px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: #fff;
+        padding: 2px;
+      }
+      nav {
+        display: flex;
+        gap: 22px;
+        font-size: 13px;
+        color: rgba(255,255,255,0.78);
+      }
+      nav a { color: inherit; text-decoration: none; }
+      nav a:hover { color: #fff; }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--ugm-gold);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 6px 0 8px;
+        font-size: clamp(26px, 3.6vw, 38px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(255,255,255,0.74);
+        max-width: 580px;
+      }
+      .search-inline {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 999px;
+        padding: 10px 16px;
+        width: min(360px, 100%);
+      }
+      .search-inline input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 13px;
+        width: 100%;
+      }
+      /* Landscape 3D Coverflow Stage */
+      .stage {
+        position: relative;
+        height: 410px;
+        perspective: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 10px 0 18px;
+      }
+      .card {
+        position: absolute;
+        width: min(520px, 84vw);
+        border-radius: 22px;
+        overflow: hidden;
+        background: rgba(8, 25, 44, 0.92);
+        border: 1px solid rgba(255,255,255,0.18);
+        box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+        transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        cursor: pointer;
+      }
+      .card-media {
+        height: 235px;
+        background: #0b1b2d;
+        position: relative;
+        overflow: hidden;
+      }
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .card-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(3, 19, 36, 0.8);
+        border: 1px solid rgba(245, 184, 0, 0.45);
+        color: var(--ugm-gold);
+      }
+      .card-body {
+        padding: 18px 22px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+      }
+      .card-body h3 { margin: 0 0 6px; font-size: 18px; }
+      .card-body p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.74); line-height: 1.45; }
+      .btn-launch {
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: none;
+        background: var(--ugm-gold);
+        color: #031324;
+        font-weight: 700;
+        font-size: 12px;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .ctrl-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .ugm-line {
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--ugm-navy), var(--ugm-cyan), var(--ugm-gold));
+        margin-bottom: 22px;
+      }
+      /* Bento Dock (Latest Access) */
+      .dock {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .dock-item {
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        color: #fff;
+        transition: background 0.18s ease, transform 0.18s ease;
+      }
+      .dock-item:hover {
+        background: rgba(255,255,255,0.12);
+        transform: translateY(-2px);
+      }
+      .dock-item small { display: block; color: var(--ugm-gold); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+      .dock-item strong { font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img src="../../public/assets/ugm/lambang-ugm.png" alt="UGM" />
+          <span>BTD UGM - DTS Lab</span>
+        </div>
+        <nav>
+          <a href="#carousel">Solusi Unggulan</a>
+          <a href="#dock">Akses Terakhir</a>
+          <a href="index.html">Semua Referensi UI</a>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <div>
+          <span class="eyebrow">OPSI 1 - LANDSCAPE 3D COVERFLOW</span>
+          <h1>Katalog Solusi Digital BTD UGM</h1>
+          <p class="sub">
+            Kartu landscape 4:3 memamerkan screenshot aplikasi secara utuh, dipadukan palet resmi Biru-Emas UGM dan Bento Dock di bawah.
+          </p>
+        </div>
+        <div class="search-inline">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="Lompat cepat ke aplikasi (mis. OCR, GPU, Krayon)..." />
+        </div>
+      </div>
+
+      <div class="stage" id="stage"></div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn">←</button>
+        <span id="counter" style="font-size: 13px; color: rgba(255,255,255,0.75);">1 / 6</span>
+        <button class="ctrl-btn" id="nextBtn">→</button>
+      </div>
+
+      <div class="ugm-line"></div>
+
+      <div class="dock" id="dock">
+        <a class="dock-item" href="https://dts-lab.web.id/krayon/" target="_blank">
+          <div><small>TERBARU · PUBLIK</small><strong>Krayon (270K+ Riset)</strong></div>
+          <span>↗</span>
+        </a>
+        <a class="dock-item" href="https://dts-lab.web.id/bentopdf/" target="_blank">
+          <div><small>TERBARU · PUBLIK</small><strong>BentoPDF (134 Tools)</strong></div>
+          <span>↗</span>
+        </a>
+        <a class="dock-item" href="https://dts-lab.web.id/doclingo/" target="_blank">
+          <div><small>SSO UGM</small><strong>Doclingo Converter</strong></div>
+          <span>↗</span>
+        </a>
+        <a class="dock-item" href="https://dts-lab.web.id/slidoo/" target="_blank">
+          <div><small>SSO UGM</small><strong>Slidoo Slide Builder</strong></div>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const items = [
+        { title: 'DSH Analytics', badge: 'Publik · Vue 3', desc: 'Analitik Data Science Hub dengan 7 tab metrik & kualitas AI.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/08/katalog-dsh.png', url: 'https://dts-lab.web.id/dsh-analytics/' },
+        { title: 'UGM Intelligence Space', badge: 'BTD UGM · Portal', desc: 'Portal satu pintu dasbor intelijen lintas domain UGM.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/08/katalog-231.png', url: 'https://dts-lab.web.id/intelligence-space/' },
+        { title: 'Docling OCR', badge: 'Publik · REST API', desc: 'Konversi PDF & gambar sadar-tata-letak menjadi Markdown.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/08/katalog-237.png', url: 'https://dts-lab.web.id/docling/' },
+        { title: 'JupyterHub GPU', badge: 'AI/ML · GTX 1070', desc: 'Komputasi interaktif AI/ML multi-pengguna berbasis GPU.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/09/katalog-278.png', url: 'https://dts-lab.web.id/jupyter/' },
+        { title: 'LiteLLM AI Gateway', badge: 'Gateway · OpenAI API', desc: 'Gateway LLM terpadu dengan Virtual Keys & Guardrails.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/09/katalog-275.png', url: 'https://dts-lab.web.id/litellm/' },
+        { title: 'UGM Agent WebUI', badge: 'Hermes · Ubuntu NUC', desc: 'Antarmuka web Hermes Agent untuk layanan ekosistem UGM.', img: 'https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/09/ugm-agent-screenshot.png', url: 'https://dts-lab.web.id/dedieko-agent/' },
+      ];
+      let active = 0;
+      const stage = document.getElementById('stage');
+      const counter = document.getElementById('counter');
+
+      function render() {
+        stage.innerHTML = '';
+        const n = items.length;
+        items.forEach((item, idx) => {
+          let offset = idx - active;
+          if (offset > n / 2) offset -= n;
+          if (offset < -n / 2) offset += n;
+          const abs = Math.abs(offset);
+          const el = document.createElement('div');
+          el.className = 'card';
+          el.style.zIndex = 20 - abs;
+          el.style.opacity = abs > 2 ? 0 : (1 - abs * 0.28);
+          el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+          const tx = offset * 270;
+          const scale = offset === 0 ? 1 : 0.84 - abs * 0.06;
+          const ry = offset * -14;
+          el.style.transform = `translateX(${tx}px) scale(${scale}) rotateY(${ry}deg)`;
+          el.innerHTML = `
+            <div class="card-media">
+              <img src="${item.img}" alt="${item.title}" />
+              <span class="card-badge">${item.badge}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3>${item.title}</h3>
+                <p>${item.desc}</p>
+              </div>
+              <a class="btn-launch" href="${item.url}" target="_blank">Buka ↗</a>
+            </div>
+          `;
+          el.onclick = () => { if (offset !== 0) { active = idx; render(); } };
+          stage.appendChild(el);
+        });
+        counter.textContent = `${active + 1} / ${n}`;
+      }
+      document.getElementById('prevBtn').onclick = () => { active = (active - 1 + items.length) % items.length; render(); };
+      document.getElementById('nextBtn').onclick = () => { active = (active + 1) % items.length; render(); };
+      document.getElementById('searchInput').oninput = (e) => {
+        const q = e.target.value.toLowerCase();
+        const found = items.findIndex((i) => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+        if (found >= 0) { active = found; render(); }
+      };
+      render();
+    </script>
+  </body>
+</html>

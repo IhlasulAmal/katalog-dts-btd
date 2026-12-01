@@ -1,0 +1,212 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opsi 2 - BTD Command & Bento Hub | Referensi UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #04111f;
+        color: #f8fafc;
+      }
+      .shell {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 24px 28px 56px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+      .brand img { width: 32px; height: 32px; border-radius: 999px; background: #fff; padding: 2px; }
+      .back-link {
+        font-size: 12px;
+        color: #93c5fd;
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.06);
+      }
+      /* Split Hero */
+      .split-hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      @media (max-width: 900px) { .split-hero { grid-template-columns: 1fr; } }
+      .tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #f5b800;
+        margin-bottom: 10px;
+      }
+      h1 { margin: 0 0 12px; font-size: clamp(28px, 3.8vw, 42px); line-height: 1.14; }
+      .lead { margin: 0 0 22px; font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.6; }
+      .cmd-bar {
+        display: flex;
+        gap: 10px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 16px;
+        padding: 8px 12px;
+      }
+      .cmd-bar input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 14px;
+      }
+      .cmd-bar span {
+        font-size: 11px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.1);
+        color: rgba(255,255,255,0.7);
+      }
+      /* Interactive Stacked Spotlight Card on Right */
+      .stack-box {
+        background: linear-gradient(145deg, #073c64, #092540);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      }
+      .stack-box img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+      /* Asymmetric Bento Grid */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 960px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } }
+      .bento-card {
+        border-radius: 20px;
+        padding: 20px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .bento-card:hover {
+        transform: translateY(-3px);
+        background: rgba(255,255,255,0.09);
+      }
+      .bento-card.wide { grid-column: span 2; }
+      @media (max-width: 600px) { .bento-card.wide { grid-column: span 1; } }
+      .pill {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(14, 165, 233, 0.18);
+        color: #7dd3fc;
+      }
+      .bento-card h3 { margin: 8px 0 6px; font-size: 16px; }
+      .bento-card p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.5; }
+      .bento-card a {
+        font-size: 12px;
+        font-weight: 600;
+        color: #f5b800;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <img src="../../public/assets/ugm/lambang-ugm.png" alt="UGM" />
+          <span>BTD UGM - Command Hub</span>
+        </div>
+        <a class="back-link" href="index.html">← Semua Referensi UI</a>
+      </header>
+
+      <section class="split-hero">
+        <div>
+          <span class="tag">OPSI 2 - BTD COMMAND & BENTO HUB</span>
+          <h1>Satu Pintu Solusi Digital Universitas Gadjah Mada</h1>
+          <p class="lead">
+            Menggabungkan bilah pencarian langsung di Hero, pratinjau sorotan interaktif di sisi kanan, dan Bento Grid asimetris agar informasi penting langsung terbaca tanpa klik berulang.
+          </p>
+          <div class="cmd-bar">
+            <input id="bentoFilter" type="text" placeholder="Ketik kata kunci: OCR, GPU, Analytics, Riset, PDF..." />
+            <span>Live Filter</span>
+          </div>
+        </div>
+
+        <div class="stack-box">
+          <img src="https://dts-lab.web.id/wp-katalog/wp-content/uploads/2026/08/katalog-231.png" alt="UGM Intelligence Space" />
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span class="pill" style="background:rgba(245,184,0,0.2);color:#fde047;">SOROTAN UTAMA</span>
+              <h3 style="margin:6px 0 4px;font-size:17px;">UGM Intelligence Space</h3>
+              <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.72);">Portal terpusat dasbor intelijen lintas domain UGM.</p>
+            </div>
+            <a href="https://dts-lab.web.id/intelligence-space/" target="_blank" style="padding:10px 14px;border-radius:999px;background:#f5b800;color:#04111f;font-weight:700;font-size:12px;text-decoration:none;">Buka ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bento" id="bentoGrid"></section>
+    </div>
+
+    <script>
+      const cards = [
+        { wide: true, cat: 'Data & Riset', title: 'Krayon - Eksplorasi 270.854 Karya Ilmiah UGM', desc: 'Cari topik skripsi/tesis/disertasi, dosen pembimbing, celah penelitian, serta peta bibliometrik secara cepat.', url: 'https://dts-lab.web.id/krayon/' },
+        { wide: false, cat: 'PDF Toolkit · Publik', title: 'BentoPDF (134 Tools)', desc: '134 utilitas PDF 100% di browser tanpa login.', url: 'https://dts-lab.web.id/bentopdf/' },
+        { wide: false, cat: 'AI & Compute', title: 'JupyterHub GPU', desc: 'JupyterLab multi-user dengan NVIDIA GTX 1070.', url: 'https://dts-lab.web.id/jupyter/' },
+        { wide: false, cat: 'OCR & Parsing', title: 'Docling OCR', desc: 'Ekstrak PDF/gambar ke Markdown terstruktur.', url: 'https://dts-lab.web.id/docling/' },
+        { wide: false, cat: 'LLM Infrastructure', title: 'LiteLLM AI Gateway', desc: 'Unified OpenAI API gateway & Virtual Keys.', url: 'https://dts-lab.web.id/litellm/' },
+        { wide: true, cat: 'UGM OAuth · Produktivitas', title: 'Doclingo, Slidoo & Pandora Transcribe', desc: 'Rangkaian alat dokumen, pembuat slide otomatis, dan transkripsi audio terintegrasi akun Google UGM.', url: 'https://dts-lab.web.id/doclingo/' },
+      ];
+      const grid = document.getElementById('bentoGrid');
+      function render(q = '') {
+        const s = q.toLowerCase();
+        grid.innerHTML = cards
+          .filter((c) => !s || c.title.toLowerCase().includes(s) || c.desc.toLowerCase().includes(s) || c.cat.toLowerCase().includes(s))
+          .map((c) => `
+            <article class="bento-card ${c.wide ? 'wide' : ''}">
+              <div>
+                <span class="pill">${c.cat}</span>
+                <h3>${c.title}</h3>
+                <p>${c.desc}</p>
+              </div>
+              <a href="${c.url}" target="_blank">Buka Aplikasi ↗</a>
+            </article>
+          `).join('');
+      }
+      document.getElementById('bentoFilter').oninput = (e) => render(e.target.value);
+      render();
+    </script>
+  </body>
+</html>
