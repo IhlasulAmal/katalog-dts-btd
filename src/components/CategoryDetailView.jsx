@@ -494,14 +494,22 @@ export default function CategoryDetailView({ category, lang, onBack, onSelectCat
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+            <div style={{ marginBottom: '12px' }}>
               <img
-                src={UGM_ASSETS.logoWhite}
-                alt="Lambang UGM"
-                style={{ width: '32px', height: '32px', objectFit: 'contain' }}
+                src={UGM_ASSETS.signatureHorizontal}
+                alt="Universitas Gadjah Mada"
+                style={{
+                  height: '34px',
+                  width: 'auto',
+                  display: 'block',
+                  objectFit: 'contain',
+                  filter: 'brightness(0) invert(1)',
+                }}
               />
-              <strong style={{ fontSize: '16px', color: '#fff' }}>DTS Lab - Digital Transformation Space</strong>
             </div>
+            <strong style={{ fontSize: '15px', color: '#fff', display: 'block', marginBottom: '6px' }}>
+              Biro Transformasi Digital - DTS Lab
+            </strong>
             <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.6, margin: 0 }}>
               {lang === 'id'
                 ? 'Dikelola oleh Biro Transformasi Digital (BTD), Universitas Gadjah Mada. Ruang eksplorasi dan demonstrasi solusi digital.'

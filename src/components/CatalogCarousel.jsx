@@ -2,13 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ArrowRight,
   LayoutGrid,
   GalleryHorizontalEnd,
   ArrowUpRight,
   Search,
   SlidersHorizontal,
-  ChevronDown,
 } from 'lucide-react';
 import { DTS_CATEGORIES, DTS_SOLUTIONS, PRODUCT_ICONS } from '../data/dtsCatalogData';
 
@@ -20,6 +20,9 @@ const OFFSET_CURVE = {
   4: { rotate: 17.2, scale: 0.7, y: 104, opacity: 0.44, z: 18 },
   5: { rotate: 21.5, scale: 0.68, y: 142, opacity: 0.36, z: 15 },
 };
+
+// 3 warna palet UGM seimbang (Biru UGM, Teal Akademik, Emas UGM)
+const UGM_CAROUSEL_PALETTE = ['#004A74', '#0D6B75', '#9E7708'];
 
 export default function CatalogCarousel({
   activeIndex,
@@ -51,16 +54,21 @@ export default function CatalogCarousel({
 
   // Unified 1-menu 3D Carousel displaying featured products directly by product name
   const carouselItems = useMemo(() => {
+    const total = featuredSolutions.length;
     return featuredSolutions.map((sol, idx) => {
       const cat = DTS_CATEGORIES.find((c) => c.id === sol.categoryId);
       const customIcon = PRODUCT_ICONS[sol.id] || cat?.svgMarkup;
+      const paletteIndex =
+        idx === total - 1 && idx % UGM_CAROUSEL_PALETTE.length === 0
+          ? 1
+          : idx % UGM_CAROUSEL_PALETTE.length;
       return {
         key: sol.id,
         numberLabel: idx + 1,
         badgeText: sol.stack[0] || cat?.titleId,
         title: sol.name,
         desc: sol.shortDesc,
-        color: cat?.color || '#0A97D9',
+        color: UGM_CAROUSEL_PALETTE[paletteIndex],
         image: sol.image || cat?.image,
         fallbackImage: cat?.fallbackImage,
         svgViewBox: '0 0 64 64',
@@ -145,7 +153,7 @@ export default function CatalogCarousel({
 
       <div className="goals-cinematic-top">
         <div className="goals-cinematic-heading">
-          <span className="portal-eyebrow">DTS LAB - DIGITAL TRANSFORMATION SPACE</span>
+          <span className="portal-eyebrow">BIRO TRANSFORMASI DIGITAL UGM - DTS LAB</span>
           <h1>
             {lang === 'id'
               ? 'Katalog Solusi Digital BTD UGM'
@@ -213,59 +221,59 @@ export default function CatalogCarousel({
                       onChangeIndex(idx);
                     }
                   }}
-                >
-                  <div className="goal-cinematic-surface" aria-hidden="true" />
-                  <img
-                    className="goal-cinematic-photo"
-                    src={imgSrc}
-                    alt=""
-                    loading={absOffset <= 2 ? 'eager' : 'lazy'}
-                    onError={() =>
-                      setBrokenImages((prev) => ({ ...prev, [item.key]: true }))
-                    }
-                  />
-                  <div className="goal-cinematic-wash" aria-hidden="true" />
+                  >
+                    <div className="goal-cinematic-surface" aria-hidden="true" />
+                    <img
+                      className="goal-cinematic-photo"
+                      src={imgSrc}
+                      alt=""
+                      loading={absOffset <= 2 ? 'eager' : 'lazy'}
+                      onError={() =>
+                        setBrokenImages((prev) => ({ ...prev, [item.key]: true }))
+                      }
+                    />
+                    <div className="goal-cinematic-wash" aria-hidden="true" />
 
-                  <div style={{ position: 'relative', zIndex: 5, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="goal-cinematic-number">{item.numberLabel}</span>
-                    {isActive && (
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 600,
-                          padding: '3px 9px',
-                          borderRadius: '999px',
-                          background: 'rgba(2, 10, 22, 0.56)',
-                          border: '1px solid rgba(255, 255, 255, 0.3)',
-                          backdropFilter: 'blur(6px)',
-                        }}
-                      >
-                        {item.badgeText}
+                    <div style={{ position: 'relative', zIndex: 5, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span className="goal-cinematic-number">{item.numberLabel}</span>
+                      {isActive && (
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            padding: '3px 9px',
+                            borderRadius: '999px',
+                            background: 'rgba(2, 10, 22, 0.56)',
+                            border: '1px solid rgba(255, 255, 255, 0.3)',
+                            backdropFilter: 'blur(6px)',
+                          }}
+                        >
+                          {item.badgeText}
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      className="goal-cinematic-pictogram"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{
+                        __html: `<svg viewBox="${item.svgViewBox}" xmlns="http://www.w3.org/2000/svg">${item.svgMarkup}</svg>`,
+                      }}
+                    />
+
+                    <div className="goal-cinematic-copy goal-cinematic-copy--bright">
+                      <strong>{item.title}</strong>
+                      {isActive && <span className="goal-cinematic-desc">{item.desc}</span>}
+                      <span className="goal-cinematic-action">
+                        {lang === 'id' ? 'Lihat Detail & Buka' : 'View Detail & Open'}
+                        <ArrowRight size={14} />
                       </span>
-                    )}
-                  </div>
-
-                  <span
-                    className="goal-cinematic-pictogram"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{
-                      __html: `<svg viewBox="${item.svgViewBox}" xmlns="http://www.w3.org/2000/svg">${item.svgMarkup}</svg>`,
-                    }}
-                  />
-
-                  <div className="goal-cinematic-copy goal-cinematic-copy--bright">
-                    <strong>{item.title}</strong>
-                    {isActive && <span className="goal-cinematic-desc">{item.desc}</span>}
-                    <span className="goal-cinematic-action">
-                      {lang === 'id' ? 'Lihat Detail & Buka' : 'View Detail & Open'}
-                      <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
       ) : (
         /* SEMUA SOLUSI - Dark UGM Header/Filter Band + Minimalist White Catalog Section (Opsi 3 + Baseline Cards) */
         <>
@@ -556,7 +564,7 @@ export default function CatalogCarousel({
               }
               aria-label={lang === 'id' ? 'Sebelumnya' : 'Previous'}
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={20} />
             </button>
             <button
               type="button"
@@ -566,7 +574,7 @@ export default function CatalogCarousel({
               }
               aria-label={lang === 'id' ? 'Berikutnya' : 'Next'}
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={20} />
             </button>
             <div className="goals-counter" aria-live="polite">
               <strong>{safeActiveIndex + 1}</strong>

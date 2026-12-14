@@ -1,12 +1,11 @@
 /**
  * Indeks aset lokal terpusat untuk DTS Katalog - BTD UGM.
- * Seluruh berkas berada di dalam folder `public/assets/` sehingga aplikasi
- * tetap berjalan penuh secara mandiri (offline-ready) dan mudah diperbarui.
+ * Menggunakan Signature Logo UGM sesuai Brand Standard-v.SK.pdf.
  */
 
 export const UGM_ASSETS = {
-  logo: '/assets/ugm/lambang-ugm.png',
-  logoWhite: '/assets/ugm/lambang-ugm-putih.png',
+  lambangPutih: '/assets/ugm/lambang-ugm-putih.png',
+  signatureHorizontal: '/assets/ugm/logo-ugm-horizontal.png',
   heroBg: '/assets/ugm/vb-2023-3.jpg',
   cardBg1: '/assets/ugm/ugm-bg-1.jpg',
   cardBg3: '/assets/ugm/ugm-bg-3.jpg',

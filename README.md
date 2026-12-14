@@ -11,7 +11,8 @@ Dibangun menggunakan **React 19 + Vite** dengan seluruh aset merek UGM dan *scre
 ```text
 DTS katalog -BTD UGM/
 ├── docs/
-│   └── referensi-ui/          # Arsip 3 opsi prototipe referensi UI
+│   ├── BRAND-GUIDELINES-UGM.md # Panduan implementasi brand.ugm.ac.id di proyek
+│   └── referensi-ui/           # Arsip 3 opsi prototipe referensi UI
 ├── public/
 │   └── assets/
 │       ├── screenshots/       # 17 screenshot aplikasi lokal
@@ -58,5 +59,6 @@ npm.cmd run build
    - Tambahkan atau edit entri produk di `src/data/dtsCatalogData.js` (`DTS_SOLUTIONS`), lalu tambahkan ikon SVG pada `PRODUCT_ICONS` bila produk ditandai `featured: true`.
 2. **Mengganti Logo atau Background UGM:**
    - Ganti berkas di `public/assets/ugm/` atau ubah path pada `src/data/assets.js` (`UGM_ASSETS`) dan `.goals-cinematic-atmosphere::before` di `src/styles/portal.css`.
+   - Ikuti standar warna, tipografi, dan proporsi logo pada [Panduan Brand Guidelines UGM](docs/BRAND-GUIDELINES-UGM.md).
 3. **Menyesuaikan Menu Header & Kanal BTD:**
    - Edit `src/data/dtsNavData.js` untuk menu header (`ID`/`EN`), serta `src/components/CategoryDetailView.jsx` untuk tautan footer BTD UGM.
